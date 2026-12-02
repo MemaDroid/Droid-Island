@@ -1,0 +1,17 @@
+[package]
+name = "droid-island"
+version = "0.1.0"
+edition = "2024"
+description = "Droid Island — compact Windows launcher and tools"
+
+[dependencies]
+windows = { version = "0.62.2", default-features = false, features = ["std", "Foundation", "Media_Control", "Win32_System_WinRT", "Devices_Geolocation"] }
+windows-future = { version = "0.3.2", default-features = false, features = ["std"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
